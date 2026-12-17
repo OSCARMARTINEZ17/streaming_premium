@@ -35,16 +35,21 @@
     return encontrado ? "https://api.iconify.design/" + encontrado[1] + ".svg" : null;
   }
 
-  function imagenLogo(nombre, alCargar) {
+  // Pone el logo dentro de "contenedor" y lo marca como "con-logo" de una vez.
+  // (Esperar el evento "load" fallaba con imágenes ya guardadas en caché.)
+  // Si el logo no carga, se quita y vuelve a verse la inicial o el nombre solo.
+  function imagenLogo(nombre, contenedor) {
     const url = urlLogo(nombre);
     if (!url) return null;
     const img = document.createElement("img");
-    img.src = url;
     img.alt = "";
-    img.loading = "lazy";
     img.decoding = "async";
-    img.addEventListener("load", alCargar);
-    img.addEventListener("error", () => img.remove());
+    img.addEventListener("error", () => {
+      img.remove();
+      contenedor.classList.remove("con-logo");
+    });
+    img.src = url;
+    contenedor.classList.add("con-logo");
     return img;
   }
 
@@ -111,7 +116,7 @@
         if (i > 0) lista.appendChild(crear("small", "sep", " + "));
         const chip = crear("b", "app");
         chip.style.setProperty("--app", plataforma.color);
-        const img = imagenLogo(plataforma.nombre, () => chip.classList.add("con-logo"));
+        const img = imagenLogo(plataforma.nombre, chip);
         if (img) chip.appendChild(img);
         chip.appendChild(document.createTextNode(plataforma.nombre));
         lista.appendChild(chip);
@@ -134,7 +139,7 @@
       const logo = crear("div", "app-logo", producto.nombre.charAt(0));
       logo.style.setProperty("--app", producto.color || "#ff2e88");
       logo.setAttribute("aria-hidden", "true");
-      const img = imagenLogo(producto.nombre, () => logo.classList.add("con-logo"));
+      const img = imagenLogo(producto.nombre, logo);
       if (img) logo.appendChild(img);
       card.appendChild(logo);
 

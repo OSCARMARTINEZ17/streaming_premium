@@ -31,7 +31,7 @@
     casilla.value = clave;
     etiqueta.appendChild(casilla);
 
-    const img = imagenLogo(plataforma.nombre, () => etiqueta.classList.add("con-logo"));
+    const img = imagenLogo(plataforma.nombre, etiqueta);
     if (img) etiqueta.appendChild(img);
 
     etiqueta.appendChild(crear("span", "", plataforma.nombre));
@@ -126,7 +126,7 @@
       if (i > 0) lista.appendChild(crear("small", "sep", " + "));
       const chip = crear("b", "app");
       chip.style.setProperty("--app", plataforma.color);
-      const img = imagenLogo(plataforma.nombre, () => chip.classList.add("con-logo"));
+      const img = imagenLogo(plataforma.nombre, chip);
       if (img) chip.appendChild(img);
       chip.appendChild(document.createTextNode(plataforma.nombre));
       lista.appendChild(chip);

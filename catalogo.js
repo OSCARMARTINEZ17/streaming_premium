@@ -108,7 +108,7 @@
       const lista = crear("p", "apps");
       producto.apps.forEach((clave, i) => {
         const plataforma = PLATAFORMAS[clave] || { nombre: clave, color: "#555" };
-        if (i > 0) lista.appendChild(document.createTextNode(" + "));
+        if (i > 0) lista.appendChild(crear("small", "sep", " + "));
         const chip = crear("b", "app");
         chip.style.setProperty("--app", plataforma.color);
         const img = imagenLogo(plataforma.nombre, () => chip.classList.add("con-logo"));
@@ -126,7 +126,7 @@
       );
       if (sueltas > precio) {
         card.appendChild(
-          crear("small", "ahorro", "Ahorras " + formatoPesos(sueltas - precio) + " vs. comprarlas por separado")
+          crear("small", "ahorro", "Ahorras " + formatoPesos(sueltas - precio))
         );
       }
     } else {

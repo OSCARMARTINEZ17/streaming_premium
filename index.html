@@ -32,98 +32,8 @@
     <link rel="icon" href="multimedia/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <!-- HEADER -->
-
-    <header>
-      <div class="logo">
-        <a href="index.html"> STREAMING PREMIUM </a>
-      </div>
-
-      <!-- BOTÓN MENÚ MÓVIL -->
-
-      <div class="menu-toggle" id="menu-toggle">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i>
-      </div>
-
-      <!-- MENÚ -->
-
-      <nav id="nav-menu">
-        <ul>
-          <li>
-            <a href="index.html"> Inicio </a>
-          </li>
-
-          <li class="dropdown">
-            <div class="dropdown-header">
-              <span>Categorías</span>
-
-              <i
-                class="fa-solid fa-chevron-down dropdown-toggle"
-                aria-hidden="true"
-              ></i>
-            </div>
-
-            <ul class="submenu">
-              <li>
-                <a href="pantalla-individual.html"> Pantalla Individual </a>
-              </li>
-
-              <li>
-                <a href="cuenta-completa.html"> Cuenta Completa </a>
-              </li>
-
-              <li>
-                <a href="combos-x2.html"> Combos x2 </a>
-              </li>
-
-              <li>
-                <a href="combos-x3-netflix.html"> Combos x3 con Netflix </a>
-              </li>
-
-              <li>
-                <a href="combos-x3.html"> Combos x3 sin Netflix </a>
-              </li>
-
-              <li>
-                <a href="combos-x4-netflix.html"> Combos x4 con Netflix </a>
-              </li>
-
-              <li>
-                <a href="combos-x4.html"> Combos x4 sin Netflix </a>
-              </li>
-
-              <li>
-                <a href="combos-x5.html"> Combos x5 </a>
-              </li>
-
-              <li>
-                <a href="combos-x6.html"> Combos x6 </a>
-              </li>
-
-
-              <li>
-
-                <a href="arma-tu-combo.html"> Arma tu combo </a>
-
-              </li>
-            </ul>
-          </li>
-
-          <li>
-            <a href="index.html#faq"> Preguntas </a>
-          </li>
-        </ul>
-      </nav>
-
-      <a
-        href="https://wa.me/573224717356"
-        class="header-whatsapp"
-        target="_blank"
-      >
-        <i aria-hidden="true" class="fab fa-whatsapp"></i>
-        Comprar
-      </a>
-    </header>
+    <!-- MENÚ (sale de partes.js) -->
+    <div data-parte="cabecera"></div>
 
     <!-- HERO -->
 
@@ -294,6 +204,44 @@
             <p>La experiencia más completa.</p>
             <span class="desde" data-desde="combos-x6"></span>
           </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+
+    <section class="como-funciona" id="como-funciona">
+      <h2>¿Cómo comprar?</h2>
+
+      <p class="como-subtitulo">En 3 pasos y sin registrarte en ninguna página.</p>
+
+      <ol class="pasos">
+        <li class="paso">
+          <span class="paso-numero">1</span>
+          <i aria-hidden="true" class="fa-solid fa-hand-pointer"></i>
+          <h3>Elige tu plataforma</h3>
+          <p>Busca la pantalla o el combo que quieres y toca <strong>Comprar Ahora</strong>.</p>
+        </li>
+
+        <li class="paso">
+          <span class="paso-numero">2</span>
+          <i aria-hidden="true" class="fa-brands fa-whatsapp"></i>
+          <h3>Confirma por WhatsApp</h3>
+          <p>Se abre WhatsApp con tu pedido listo. Te confirmamos disponibilidad y te decimos cómo pagar.</p>
+        </li>
+
+        <li class="paso">
+          <span class="paso-numero">3</span>
+          <i aria-hidden="true" class="fa-solid fa-tv"></i>
+          <h3>Recibe tus accesos</h3>
+          <p>Después de tu pago te enviamos los datos en pocos minutos, ¡y a disfrutar!</p>
+        </li>
+      </ol>
+
+      <div class="como-acciones">
+        <a href="#catalogo" class="btn">Ver categorías</a>
+        <a href="garantia.html" class="como-garantia">
+          <i aria-hidden="true" class="fa-solid fa-shield-halved"></i> Conoce nuestra garantía
         </a>
       </div>
     </section>
@@ -487,7 +435,7 @@
         <summary>¿Qué pasa si mi cuenta presenta un problema?</summary>
         <p>
           Escríbenos por WhatsApp. Cuentas con garantía durante el tiempo que
-          contrataste: revisamos tu caso y te damos solución lo antes posible.
+          contrataste: revisamos tu caso y te damos solución lo antes posible. Mira las <a href="garantia.html">condiciones de la garantía</a>.
         </p>
       </details>
 
@@ -502,15 +450,16 @@
 
     <!-- FOOTER -->
 
-    <footer>
-      <p>© 2026 Streaming Premium</p>
-    </footer>
+    <!-- PIE DE PÁGINA (sale de partes.js) -->
+    <div data-parte="pie"></div>
 
     <!-- BOTÓN WHATSAPP -->
 
     <a href="https://wa.me/573224717356" class="whatsapp" target="_blank">
       <i aria-hidden="true" class="fab fa-whatsapp"></i>
     </a>
+
+    <script src="partes.js"></script>
 
     <script src="precios.js"></script>
     <script src="catalogo.js"></script>

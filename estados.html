@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Imágenes para estados | Streaming Premium</title>
+    <!--
+      HERRAMIENTA INTERNA (no aparece en el menú).
+      Dibuja imágenes verticales 1080x1920 para estados de WhatsApp e
+      Instagram con los precios de precios.js. Cada imagen es una de las
+      tarjetas "Más vendido". Con ?n=38 muestra solo el Combo #38, y con
+      ?p=Netflix muestra solo esa pantalla individual.
+    -->
+    <link rel="icon" href="multimedia/favicon.svg" type="image/svg+xml" />
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body {
+        background: #000;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: #fff;
+        display: grid;
+        gap: 40px;
+        justify-content: center;
+      }
+      .estado {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background:
+          radial-gradient(900px 700px at 15% 8%, rgba(255, 46, 136, 0.45), transparent 60%),
+          radial-gradient(900px 800px at 95% 70%, rgba(99, 102, 241, 0.45), transparent 60%),
+          #0c0818;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 100px 80px 90px;
+      }
+      .marca {
+        font-size: 46px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        background: linear-gradient(135deg, #ff2e88, #a855f7 55%, #6366f1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .etiqueta {
+        margin-top: 60px;
+        padding: 16px 40px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ff2e88, #a855f7 55%, #6366f1);
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: 1px;
+      }
+      h1 {
+        margin-top: 40px;
+        font-size: 120px;
+        line-height: 1;
+        font-weight: 800;
+      }
+      .apps {
+        margin: auto 0; padding: 50px 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 36px;
+        max-width: calc(var(--columnas, 3) * 250px + (var(--columnas, 3) - 1) * 36px);
+      }
+      .app { width: 250px; }
+      .apps.sola .app { width: auto; }
+      .apps.sola .app > span { display: none; } /* el nombre ya está en el título */
+      .app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+        font-size: 34px;
+        line-height: 1.15;
+        font-weight: 700;
+      }
+      .app .tile {
+        width: var(--tam, 180px);
+        height: var(--tam, 180px);
+        border-radius: 44px;
+        background: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        font-size: 90px;
+        font-weight: 800;
+        color: var(--color);
+      }
+      .app .tile.con-logo { font-size: 0; }
+      .app .tile img { width: 72%; height: 72%; object-fit: contain; }
+      .precios { margin-top: 0; }
+      .antes {
+        font-size: 44px;
+        color: #a79fbf;
+        text-decoration: line-through;
+      }
+      .precio {
+        font-size: 190px;
+        font-weight: 900;
+        line-height: 1.05;
+        color: #ffd23f;
+        text-shadow: 0 10px 60px rgba(255, 210, 63, 0.35);
+      }
+      .ahorro {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 14px 40px;
+        border-radius: 999px;
+        border: 3px solid rgba(52, 211, 153, 0.6);
+        background: rgba(52, 211, 153, 0.15);
+        color: #34d399;
+        font-size: 48px;
+        font-weight: 800;
+      }
+      .mes { margin-top: 26px; font-size: 38px; color: #cfc8e3; }
+      .cta {
+        margin-top: 60px;
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        padding: 34px 64px;
+        border-radius: 999px;
+        background: #25d366;
+        font-size: 50px;
+        font-weight: 800;
+        box-shadow: 0 20px 50px rgba(37, 211, 102, 0.35);
+      }
+      .cta svg { width: 64px; height: 64px; }
+      .web { margin-top: 36px; font-size: 34px; color: #cfc8e3; }
+    </style>
+  </head>
+  <body>
+    <script src="precios.js"></script>
+    <script src="catalogo.js"></script>
+    <script>
+      (function () {
+        const { precioDe, formatoPesos, individuales, imagenLogo, crear } = window.CatalogoUtil;
+        const params = new URLSearchParams(location.search);
+        const WHATSAPP_SVG =
+          '<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.03c-.24.68-1.42 1.3-1.96 1.35-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.26-.29.57-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.1.98 2.04 1.29 2.33 1.43.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.21.55.33.07.12.07.7-.17 1.38Z"/></svg>';
+
+        function app(nombre, color) {
+          const caja = crear("div", "app");
+          const tile = crear("div", "tile", nombre.charAt(0));
+          tile.style.setProperty("--color", color || "#ff2e88");
+          const img = imagenLogo(nombre, tile);
+          if (img) {
+            img.loading = "eager";
+            tile.appendChild(img);
+          }
+          caja.append(tile, crear("span", "", nombre));
+          return caja;
+        }
+
+        function estado({ titulo, apps, precio, antes }) {
+          const el = crear("section", "estado");
+          el.appendChild(crear("div", "marca", "STREAMING PREMIUM"));
+          el.appendChild(crear("div", "etiqueta", "🔥 MÁS VENDIDO"));
+          el.appendChild(crear("h1", "", titulo));
+          const lista = crear("div", "apps");
+          lista.style.setProperty("--columnas", apps.length === 4 ? 2 : Math.min(apps.length, 3));
+          if (apps.length <= 2) lista.style.setProperty("--tam", apps.length === 1 ? "320px" : "240px");
+          if (apps.length === 1) lista.classList.add("sola");
+          apps.forEach(([nombre, color]) => lista.appendChild(app(nombre, color)));
+          el.appendChild(lista);
+          const precios = crear("div", "precios");
+          if (antes > precio) precios.appendChild(crear("div", "antes", "Por separado: " + formatoPesos(antes)));
+          precios.appendChild(crear("div", "precio", formatoPesos(precio)));
+          if (antes > precio) precios.appendChild(crear("div", "ahorro", "Ahorras " + formatoPesos(antes - precio)));
+          precios.appendChild(crear("div", "mes", "Precio por mes · Entrega en minutos · Con garantía"));
+          el.appendChild(precios);
+          const cta = crear("div", "cta");
+          cta.innerHTML = WHATSAPP_SVG + "<span>Pídelo por WhatsApp</span>";
+          el.appendChild(cta);
+          el.appendChild(crear("div", "web", "oscarmartinez17.github.io/streaming_premium"));
+          return el;
+        }
+
+        const estados = [];
+        Object.values(CATALOGO).forEach((grupos) =>
+          grupos.forEach((grupo) =>
+            grupo.productos.forEach((p) => {
+              if (!p.destacado) return;
+              if (p.apps) {
+                const antes = p.apps.reduce(
+                  (t, c) => t + (individuales[PLATAFORMAS[c]?.pantalla] || 0), 0);
+                estados.push({
+                  clave: "n" + p.n,
+                  titulo: "Combo #" + p.n,
+                  apps: p.apps.map((c) => [PLATAFORMAS[c]?.nombre || c, PLATAFORMAS[c]?.color]),
+                  precio: precioDe(p),
+                  antes,
+                });
+              } else {
+                estados.push({
+                  clave: "p" + p.nombre,
+                  titulo: p.nombre,
+                  apps: [[p.nombre, p.color]],
+                  precio: precioDe(p),
+                  antes: 0,
+                });
+              }
+            })
+          )
+        );
+
+        const n = params.get("n");
+        const p = params.get("p");
+        estados
+          .filter((e) => (!n && !p) || e.clave === "n" + n || (p && e.clave.startsWith("p" + p)))
+          .forEach((e) => document.body.appendChild(estado(e)));
+        document.title += " (" + estados.map((e) => e.clave).join(",") + ")";
+      })();
+    </script>
+  </body>
+</html>

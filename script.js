@@ -172,6 +172,7 @@ const navMenu = document.getElementById("nav-menu");
 function cerrarMenu() {
   if (navMenu) {
     navMenu.classList.remove("active");
+    if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
   }
 
   if (submenu) {
@@ -186,7 +187,8 @@ if (menuToggle && navMenu) {
   menuToggle.addEventListener("click", (e) => {
     e.stopPropagation();
 
-    navMenu.classList.toggle("active");
+    const abierto = navMenu.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", String(abierto));
   });
 
   document.addEventListener("click", (e) => {

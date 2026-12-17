@@ -48,6 +48,35 @@
     return img;
   }
 
+  // Fila de logos redondos (sin repetir), para títulos, categorías y banner
+  function filaLogos(nombres, clase, maximo) {
+    const urls = [...new Set(nombres.map(urlLogo).filter(Boolean))].slice(0, maximo || 99);
+    if (urls.length === 0) return null;
+    const fila = crear("span", clase);
+    fila.setAttribute("aria-hidden", "true");
+    urls.forEach((url) => {
+      const img = document.createElement("img");
+      img.src = url;
+      img.alt = "";
+      img.decoding = "async";
+      img.addEventListener("error", () => img.remove());
+      fila.appendChild(img);
+    });
+    return fila;
+  }
+
+  // Nombres de todas las plataformas de una categoría (o de todo el catálogo)
+  function plataformasDe(categoria) {
+    const categorias = categoria === "todas" ? Object.keys(CATALOGO) : [categoria];
+    return categorias.flatMap((c) =>
+      (CATALOGO[c] || []).flatMap((grupo) =>
+        grupo.productos.flatMap((p) =>
+          p.apps ? p.apps.map((clave) => PLATAFORMAS[clave]?.nombre || clave) : [p.nombre]
+        )
+      )
+    );
+  }
+
   const formatoPesos = (valor) => "$" + valor.toLocaleString("es-CO");
 
   const precioDe = (producto) =>
@@ -123,7 +152,7 @@
   }
 
   // Lo usan otras páginas (ej: arma-tu-combo.html)
-  window.CatalogoUtil = { precioDe, formatoPesos, individuales, imagenLogo, crear };
+  window.CatalogoUtil = { precioDe, formatoPesos, individuales, imagenLogo, crear, filaLogos };
 
   // ---- Páginas de precios: dibujar las tarjetas ----
   const contenedor = document.getElementById("productos");
@@ -134,7 +163,15 @@
 
     grupos.forEach((grupo) => {
       const seccion = crear("section", "planes");
-      if (grupo.titulo) seccion.appendChild(crear("h2", "", grupo.titulo));
+      if (grupo.titulo) {
+        const h2 = crear("h2", "", grupo.titulo);
+        // Logos de las plataformas que nombra el título (ej: NETFLIX + HBO MAX)
+        const nombrados = LOGOS.filter(([clave]) => grupo.titulo.toLowerCase().includes(clave))
+          .map(([clave]) => clave);
+        const logos = filaLogos(nombrados, "logos-titulo");
+        if (logos) h2.prepend(logos);
+        seccion.appendChild(h2);
+      }
 
       const cards = crear("div", "cards");
       grupo.productos.forEach((producto) => cards.appendChild(tarjeta(producto)));
@@ -145,6 +182,17 @@
 
     contenedor.replaceWith(fragmento);
   }
+
+  // ---- Inicio: logos de cada categoría y del banner ----
+  document.querySelectorAll("[data-logos]").forEach((destino) => {
+    const categoria = destino.dataset.logos;
+    const nombres =
+      categoria === "plataformas"
+        ? Object.values(PLATAFORMAS).map((p) => p.nombre)
+        : plataformasDe(categoria);
+    const fila = filaLogos(nombres, "logos-fila", Number(destino.dataset.maximo) || 5);
+    if (fila) destino.replaceWith(fila);
+  });
 
   // ---- Inicio: "Desde $X" en cada categoría ----
   document.querySelectorAll("[data-desde]").forEach((destino) => {

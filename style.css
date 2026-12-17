@@ -1729,3 +1729,75 @@ a.btn-armar:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 24px rgba(255, 46, 136, 0.55);
 }
+
+/* =========================
+   LOGOS EN TÍTULOS, CATEGORÍAS Y BANNER
+========================= */
+
+.logos-titulo,
+.logos-fila {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logos-titulo img,
+.logos-fila img {
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  box-shadow: 0 0 0 3px var(--superficie), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Logos encimados como un grupo de avatares */
+.logos-titulo img + img,
+.logos-fila img + img {
+  margin-left: -8px;
+}
+
+/* En el título del grupo: logos arriba del texto */
+section h2 .logos-titulo {
+  margin-bottom: 12px;
+}
+
+section h2 .logos-titulo img {
+  box-shadow: 0 0 0 3px var(--fondo), 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Tarjetas de categorías: los logos reemplazan al ícono genérico */
+.card-link .card .logos-fila {
+  margin-bottom: 15px;
+}
+
+.card-link .card:has(.logos-fila img) > i {
+  display: none;
+}
+
+/* Banner del inicio: franja de logos, sin encimar */
+.hero-content > .logos-fila {
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 26px auto 8px;
+  max-width: 820px;
+}
+
+.hero-content > .logos-fila img {
+  margin-left: 0;
+  width: 46px;
+  height: 46px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s;
+}
+
+.hero-content > .logos-fila img:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > .logos-fila img:hover {
+    transform: none;
+  }
+}

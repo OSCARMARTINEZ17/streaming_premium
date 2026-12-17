@@ -1,4 +1,22 @@
 /* =========================
+   PALETA DE COLORES
+   (cambia aquí y se actualiza toda la página)
+========================= */
+
+:root {
+  --fondo: #0c0818;
+  --superficie: #181128;
+  --header: #110b20;
+  --acento: #ff2e88;          /* rosa neón */
+  --acento-hover: #ff5aa5;
+  --acento-2: #8b5cf6;        /* violeta */
+  --acento-3: #22d3ee;        /* cian */
+  --degradado: linear-gradient(135deg, #ff2e88 0%, #a855f7 55%, #6366f1 100%);
+  --precio: #ffd23f;          /* dorado para precios */
+  --ahorro: #34d399;
+}
+
+/* =========================
    RESET GENERAL
 ========================= */
 
@@ -15,7 +33,7 @@ html {
 }
 
 body {
-  background: #0f1117;
+  background: var(--fondo);
   color: #fff;
   overflow-x: hidden;
 }
@@ -29,7 +47,7 @@ header {
   top: 0;
   left: 0;
   width: 100%;
-  background: #111827;
+  background: var(--header);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -41,7 +59,7 @@ header {
 .logo {
   font-size: 1.5rem;
   font-weight: bold;
-  color: #00ff88;
+  color: var(--acento);
   white-space: nowrap;
 }
 
@@ -67,7 +85,7 @@ nav ul li a {
 }
 
 nav ul li a:hover {
-  color: #00ff88;
+  color: var(--acento);
 }
 
 /* =========================
@@ -100,7 +118,7 @@ nav ul li a:hover {
   position: absolute;
   top: 100%;
   left: 0;
-  background: #1a1f2b;
+  background: var(--superficie);
   min-width: 260px;
   display: none;
   flex-direction: column;
@@ -124,7 +142,7 @@ nav ul li a:hover {
 }
 
 .submenu a:hover {
-  background: #00ff88;
+  background: var(--acento);
   color: #000;
 }
 
@@ -190,10 +208,10 @@ nav ul li a:hover {
   overflow: hidden;
 
   background:
-    radial-gradient(circle at 15% 20%, rgba(0, 255, 136, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 15%, rgba(0, 255, 136, 0.1), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(0, 255, 136, 0.08), transparent 55%),
-    linear-gradient(180deg, #0f1117 0%, #141926 55%, #0f1117 100%);
+    radial-gradient(circle at 15% 20%, rgba(255, 46, 136, 0.14), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 50% 100%, rgba(34, 211, 238, 0.1), transparent 55%),
+    linear-gradient(180deg, var(--fondo) 0%, #1a1033 55%, var(--fondo) 100%);
 }
 
 .hero::before {
@@ -232,7 +250,7 @@ nav ul li a:hover {
 }
 
 .breadcrumb a:hover {
-  color: #00ff88;
+  color: var(--acento);
 }
 
 .breadcrumb span {
@@ -240,19 +258,19 @@ nav ul li a:hover {
 }
 
 .breadcrumb-actual {
-  color: #00ff88 !important;
+  color: var(--acento) !important;
   font-weight: 600;
 }
 
 .hero-badge {
   display: inline-block;
-  background: rgba(0, 255, 136, 0.15);
-  color: #00ff88;
+  background: rgba(255, 46, 136, 0.15);
+  color: var(--acento);
   padding: 8px 18px;
   border-radius: 30px;
   margin-bottom: 25px;
   font-size: 0.9rem;
-  border: 1px solid rgba(0, 255, 136, 0.3);
+  border: 1px solid rgba(255, 46, 136, 0.3);
 }
 
 .hero h1 {
@@ -309,7 +327,7 @@ nav ul li a:hover {
 }
 
 .hero-info i {
-  color: #00ff88;
+  color: var(--acento);
 }
 
 /* =========================
@@ -347,7 +365,7 @@ nav ul li a:hover {
 
 .btn,
 button {
-  background: #00ff88;
+  background: var(--acento);
   color: #000;
   border: none;
   padding: 12px 25px;
@@ -361,9 +379,9 @@ button {
 
 .btn:hover,
 button:hover {
-  background: #00d974;
+  background: var(--acento-hover);
   transform: translateY(-3px);
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+  box-shadow: 0 0 20px rgba(255, 46, 136, 0.5);
 }
 
 /* =========================
@@ -378,7 +396,7 @@ section h2 {
   text-align: center;
   margin-bottom: 40px;
   font-size: 2rem;
-  color: #00ff88;
+  color: var(--acento);
 }
 
 /* Título principal de página (antes h2, ahora h1 para SEO/orientación) */
@@ -389,7 +407,7 @@ section.categorias h1 {
   margin-bottom: 25px;
   padding-bottom: 20px;
   font-size: 2.2rem;
-  color: #00ff88;
+  color: var(--acento);
   letter-spacing: 0.5px;
   font-weight: 800;
 }
@@ -404,7 +422,7 @@ section.categorias h1::after {
   width: 70px;
   height: 4px;
   border-radius: 4px;
-  background: #00ff88;
+  background: var(--acento);
 }
 
 /* Secciones "banner" que solo contienen el título (sin tarjetas) */
@@ -429,7 +447,7 @@ section.planes:has(> h1:only-child) {
 }
 
 .grupo-titulo {
-  color: #00ff88;
+  color: var(--acento);
   margin: 50px 0 25px;
   text-align: center;
   font-size: 1.4rem;
@@ -439,7 +457,7 @@ section.planes:has(> h1:only-child) {
   display: inline-block;
   padding: 5px 12px;
   border-radius: 20px;
-  background: #00ff88;
+  background: var(--acento);
   color: #000;
   font-size: 0.8rem;
   font-weight: bold;
@@ -450,7 +468,7 @@ section.planes:has(> h1:only-child) {
   display: inline-block;
   margin-top: 15px;
   padding: 10px 20px;
-  background: #00ff88;
+  background: var(--acento);
   color: #000;
   text-decoration: none;
   border-radius: 30px;
@@ -459,7 +477,7 @@ section.planes:has(> h1:only-child) {
 
 .card-destacada {
   position: relative;
-  border: 2px solid #00ff88;
+  border: 2px solid var(--acento);
 }
 
 /* Reserva espacio arriba para que la insignia no tape el título,
@@ -473,7 +491,7 @@ section.planes:has(> h1:only-child) {
   top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #00ff88;
+  background: var(--acento);
   color: #000;
   padding: 6px 16px;
   border-radius: 20px;
@@ -482,7 +500,7 @@ section.planes:has(> h1:only-child) {
   letter-spacing: 0.3px;
   white-space: nowrap;
   text-transform: uppercase;
-  box-shadow: 0 2px 10px rgba(0, 255, 136, 0.4);
+  box-shadow: 0 2px 10px rgba(255, 46, 136, 0.4);
 }
 
 /* =========================
@@ -496,7 +514,7 @@ section.planes:has(> h1:only-child) {
 }
 
 .card {
-  background: #1a1f2b;
+  background: var(--superficie);
   border-radius: 20px;
   padding: 25px;
   text-align: center;
@@ -506,7 +524,7 @@ section.planes:has(> h1:only-child) {
 
 .card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 10px 25px rgba(0, 255, 136, 0.15);
+  box-shadow: 0 10px 25px rgba(255, 46, 136, 0.15);
 }
 
 .card img {
@@ -529,7 +547,7 @@ section.planes:has(> h1:only-child) {
 .card span {
   display: block;
   font-size: 1.4rem;
-  color: #00ff88;
+  color: var(--acento);
   font-weight: bold;
   margin-bottom: 15px;
 }
@@ -547,14 +565,14 @@ section.planes:has(> h1:only-child) {
 }
 
 .stat {
-  background: #1a1f2b;
+  background: var(--superficie);
   padding: 30px;
   border-radius: 15px;
   min-width: 180px;
 }
 
 .stat h3 {
-  color: #00ff88;
+  color: var(--acento);
   font-size: 2rem;
   margin-bottom: 10px;
 }
@@ -586,7 +604,7 @@ section.planes:has(> h1:only-child) {
 }
 
 .review {
-  background: #1a1f2b;
+  background: var(--superficie);
   padding: 25px;
   border-radius: 15px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -595,7 +613,7 @@ section.planes:has(> h1:only-child) {
 
 .review:hover {
   transform: translateY(-6px);
-  border-color: rgba(0, 255, 136, 0.4);
+  border-color: rgba(255, 46, 136, 0.4);
 }
 
 .review-stars {
@@ -613,7 +631,7 @@ section.planes:has(> h1:only-child) {
 .review-autor {
   display: block;
   margin-top: 15px;
-  color: #00ff88;
+  color: var(--acento);
   font-weight: 600;
   font-size: 0.9rem;
 }
@@ -680,7 +698,7 @@ section.planes:has(> h1:only-child) {
 ========================= */
 
 footer {
-  background: #111827;
+  background: var(--header);
   text-align: center;
   padding: 30px;
   margin-top: 50px;
@@ -745,7 +763,7 @@ footer p {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00ff88;
+  background: var(--acento);
   border-radius: 10px;
 }
 
@@ -818,7 +836,7 @@ footer p {
     top: 100%;
     left: 0;
     width: 100%;
-    background: #111827;
+    background: var(--header);
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
     z-index: 1001;
   }
@@ -850,7 +868,7 @@ footer p {
   .submenu {
     display: none;
     position: static;
-    background: #1a1f2b;
+    background: var(--superficie);
     width: 100%;
     min-width: 100%;
     box-shadow: none;
@@ -975,7 +993,7 @@ footer p {
 ========================= */
 
 .nav-activo {
-  color: #00ff88 !important;
+  color: var(--acento) !important;
   font-weight: bold;
 }
 
@@ -991,7 +1009,7 @@ footer p {
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  color: #0f1117;
+  color: var(--fondo);
   background: #ffc107;
   border-radius: 20px;
   vertical-align: middle;
@@ -1021,7 +1039,7 @@ footer p {
   gap: 10px;
   flex: 1;
   min-width: 240px;
-  background: #1a1f2b;
+  background: var(--superficie);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 30px;
   padding: 10px 18px;
@@ -1029,12 +1047,12 @@ footer p {
 }
 
 .catalogo-buscador:focus-within {
-  border-color: #00ff88;
-  box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.15);
+  border-color: var(--acento);
+  box-shadow: 0 0 0 3px rgba(255, 46, 136, 0.15);
 }
 
 .catalogo-buscador i {
-  color: #00ff88;
+  color: var(--acento);
 }
 
 .catalogo-buscador input {
@@ -1052,7 +1070,7 @@ footer p {
 
 .catalogo-resultados {
   font-size: 0.85rem;
-  color: #00ff88;
+  color: var(--acento);
   white-space: nowrap;
 }
 
@@ -1065,7 +1083,7 @@ footer p {
 }
 
 .planes mark {
-  background: #00ff88;
+  background: var(--acento);
   color: #000;
   padding: 0 2px;
   border-radius: 3px;
@@ -1083,14 +1101,14 @@ footer p {
   padding: 8px 18px;
   font-size: 0.85rem;
   background: transparent;
-  color: #00ff88;
-  border: 1px solid rgba(0, 255, 136, 0.4);
+  color: var(--acento);
+  border: 1px solid rgba(255, 46, 136, 0.4);
   border-radius: 30px;
 }
 
 .btn-ordenar:hover {
-  background: rgba(0, 255, 136, 0.1);
-  color: #00ff88;
+  background: rgba(255, 46, 136, 0.1);
+  color: var(--acento);
   transform: none;
   box-shadow: none;
 }
@@ -1112,11 +1130,11 @@ footer p {
   left: 50%;
   bottom: 100px;
   transform: translate(-50%, 20px);
-  background: #1a1f2b;
+  background: var(--superficie);
   color: #fff;
   padding: 12px 22px;
   border-radius: 30px;
-  border: 1px solid rgba(0, 255, 136, 0.4);
+  border: 1px solid rgba(255, 46, 136, 0.4);
   font-size: 0.9rem;
   opacity: 0;
   pointer-events: none;
@@ -1144,5 +1162,371 @@ footer p {
     bottom: 95px;
     width: 90%;
     text-align: center;
+  }
+}
+
+/* =========================
+   CATÁLOGO GENERADO (precios.js)
+========================= */
+
+.card .app-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 15px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: var(--app);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--app) 40%, transparent);
+}
+
+.card p.apps {
+  line-height: 2.1;
+  color: #888;
+}
+
+.card .app {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: #fff;
+  background: color-mix(in srgb, var(--app) 30%, var(--superficie));
+  border: 1px solid color-mix(in srgb, var(--app) 70%, transparent);
+  white-space: nowrap;
+}
+
+.card .ahorro {
+  display: block;
+  width: fit-content;
+  margin: -6px auto 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: var(--ahorro);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.noscript-aviso {
+  text-align: center;
+  padding: 40px 20px;
+  color: #ccc;
+}
+
+/* =========================
+   PREGUNTAS FRECUENTES
+========================= */
+
+.faq {
+  padding: 80px 20px;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.faq h2 {
+  font-size: 2.2rem;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.faq-subtitulo {
+  margin: 0 auto 40px;
+  color: #bdbdbd;
+  text-align: center;
+}
+
+.faq details {
+  background: var(--superficie);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+  margin-bottom: 12px;
+  transition: border-color 0.3s;
+}
+
+.faq details[open] {
+  border-color: rgba(255, 46, 136, 0.4);
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 18px 22px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  color: var(--acento);
+  font-size: 1.4rem;
+  transition: transform 0.3s;
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq summary:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 2px;
+  border-radius: 15px;
+}
+
+.faq details p {
+  padding: 0 22px 20px;
+  color: #ccc;
+  line-height: 1.6;
+}
+
+/* Tarjetas de categorías del inicio (son enlaces) */
+.card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 20px;
+}
+
+.card-link:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 4px;
+}
+
+.card-link .card > i {
+  font-size: 2.4rem;
+  color: var(--acento);
+  margin-bottom: 15px;
+}
+
+/* =========================
+   PALETA LLAMATIVA: degradados y acentos
+========================= */
+
+button,
+.btn,
+.submenu a:hover,
+.categoria-badge,
+.btn-card,
+.card .mas-vendido,
+.planes mark {
+  background: var(--degradado);
+  color: #fff;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--degradado);
+  filter: brightness(1.12);
+  box-shadow: 0 0 24px rgba(255, 46, 136, 0.55);
+}
+
+.logo a,
+section h2,
+section.categorias h1,
+section.planes h1 {
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+section.categorias h1::after,
+section.planes h1::after {
+  background: var(--degradado);
+}
+
+.card span.precio,
+.card > span:not(.mas-vendido) {
+  color: var(--precio);
+  text-shadow: 0 0 18px rgba(255, 210, 63, 0.25);
+}
+
+.card {
+  border-color: rgba(168, 85, 247, 0.18);
+}
+
+.card:hover {
+  border-color: rgba(255, 46, 136, 0.45);
+  box-shadow: 0 12px 30px rgba(255, 46, 136, 0.18), 0 0 0 1px rgba(168, 85, 247, 0.25);
+}
+
+.card-destacada,
+.card.card-destacada {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--superficie), var(--superficie)) padding-box,
+    var(--degradado) border-box;
+}
+
+.hero-badge {
+  background: rgba(255, 46, 136, 0.14);
+  border-color: rgba(255, 46, 136, 0.4);
+}
+
+.hero-info i,
+.card-link .card > i,
+.beneficio i {
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.beneficio:hover {
+  border-color: var(--acento);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--degradado);
+}
+
+/* =========================
+   LOGOS DE PLATAFORMAS
+========================= */
+
+.card .app-logo {
+  position: relative;
+  overflow: hidden;
+}
+
+.card .app-logo img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* Cuando el logo carga: ficha blanca tipo ícono de app, sin la inicial */
+.card .app-logo.con-logo {
+  background: #fff;
+  color: transparent;
+  text-shadow: none;
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--app) 55%, transparent);
+}
+
+.card .app-logo.con-logo img {
+  opacity: 1;
+}
+
+.card .app img {
+  display: none;
+}
+
+.card .app.con-logo {
+  padding-left: 4px;
+}
+
+.card .app.con-logo img {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  padding: 2px;
+  margin-right: 6px;
+  vertical-align: -5px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
+.hero h1 .resaltado {
+  background: var(--degradado);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================
+   ESPACIADO Y PULIDO
+========================= */
+
+/* El encabezado es fijo: los enlaces #catalogo y #faq no quedan tapados */
+html {
+  scroll-padding-top: 110px;
+}
+
+/* Espaciado fluido: menos aire en pantallas chicas, nunca exagerado */
+section {
+  padding-block: clamp(48px, 7vw, 80px);
+}
+
+/* El título de la página y su buscador van pegados a los productos.
+   Antes sumaban 80px abajo + 80px arriba de la siguiente sección. */
+section.planes#catalogo {
+  padding-bottom: 0;
+}
+
+section.planes#catalogo h1 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+section.planes#catalogo .catalogo-toolbar {
+  margin-bottom: 0;
+}
+
+/* Grupos de productos seguidos: un solo espacio entre ellos, no dos */
+section.planes + section.planes {
+  padding-top: clamp(32px, 4vw, 48px);
+}
+
+section.planes h2 {
+  margin-bottom: 18px;
+}
+
+.btn-ordenar {
+  min-block-size: 40px;
+  margin-bottom: 22px;
+}
+
+@media (pointer: coarse) {
+  .btn-ordenar,
+  .faq summary {
+    min-block-size: 44px;
+  }
+}
+
+/* Textos que se leen mejor: títulos equilibrados, sin palabras sueltas */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Micro-animaciones: la tarjeta sube poco y el botón responde al clic */
+.card:hover {
+  transform: translateY(-4px);
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover,
+  button:active,
+  .btn:active {
+    transform: none;
   }
 }

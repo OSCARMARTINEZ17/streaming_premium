@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Combos de 6 plataformas de streaming premium. Próximamente disponibles con los mejores precios del mercado."
+      content="Combo de 6 plataformas: Netflix, Disney Premium, HBO Max, Amazon Prime Video, Paramount+ y Crunchyroll en un solo plan."
     />
     <title>Combos x6 Apps | Streaming Premium</title>
 
@@ -15,6 +15,19 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
       rel="stylesheet"
     />
+
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Streaming Premium" />
+    <meta property="og:title" content="Combos x6 Apps | Streaming Premium" />
+    <meta property="og:description" content="Combo de 6 plataformas: Netflix, Disney Premium, HBO Max, Amazon Prime Video, Paramount+ y Crunchyroll en un solo plan." />
+    <meta property="og:url" content="https://oscarmartinez17.github.io/streaming_premium/combos-x6.html" />
+    <meta property="og:image" content="https://oscarmartinez17.github.io/streaming_premium/multimedia/vista-previa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0c0818" />
 
     <link rel="icon" href="multimedia/favicon.svg" type="image/svg+xml" />
   </head>
@@ -88,6 +101,10 @@
               </li>
             </ul>
           </li>
+
+          <li>
+            <a href="index.html#faq"> Preguntas </a>
+          </li>
         </ul>
       </nav>
 
@@ -105,11 +122,11 @@
 
     <section class="hero">
       <div class="hero-content">
-        <span class="hero-badge"> 🔥 Más de 50 servicios disponibles </span>
+        <span class="hero-badge"> 🔥 Más de 20 plataformas disponibles </span>
 
         <h1>
           Tus plataformas favoritas<br />
-          al mejor precio
+          <span class="resaltado">al mejor precio</span>
         </h1>
 
         <p>
@@ -157,29 +174,12 @@
       <h1>COMBOS DE 6 APLICACIONES</h1>
     </section>
 
-    <section class="planes">
-      <h2>PENDIENTE ACTUALIZACIÓN</h2>
-
-      <div class="cards">
-        <div class="card">
-          <i
-            class="fas fa-tools"
-            style="font-size: 60px; margin-bottom: 20px"
-          ></i>
-
-          <h3>Estamos actualizando esta sección</h3>
-
-          <p>
-            Muy pronto encontrarás aquí los nuevos combos de 6 aplicaciones con
-            los mejores precios del mercado.
-          </p>
-
-          <button onclick="window.location.href = 'index.html'">
-            Volver al Inicio
-          </button>
-        </div>
-      </div>
-    </section>
+    <!-- Las tarjetas y precios salen de precios.js -->
+    <div id="productos" data-categoria="combos-x6">
+      <noscript>
+        <p class="noscript-aviso">Activa JavaScript para ver los precios, o escríbenos por WhatsApp.</p>
+      </noscript>
+    </div>
 
     <!-- FOOTER -->
 
@@ -193,6 +193,8 @@
       <i aria-hidden="true" class="fab fa-whatsapp"></i>
     </a>
 
+    <script src="precios.js"></script>
+    <script src="catalogo.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

@@ -16,6 +16,19 @@
       rel="stylesheet"
     />
 
+    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook...) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content="Streaming Premium" />
+    <meta property="og:title" content="Streaming Premium" />
+    <meta property="og:description" content="Cuentas y combos premium de Netflix, Disney+, HBO Max, Prime Video, Spotify, IPTV y más. Entrega rápida, garantía y soporte 24/7 por WhatsApp." />
+    <meta property="og:url" content="https://oscarmartinez17.github.io/streaming_premium/" />
+    <meta property="og:image" content="https://oscarmartinez17.github.io/streaming_premium/multimedia/vista-previa.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0c0818" />
+
     <link rel="icon" href="multimedia/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -88,6 +101,10 @@
               </li>
             </ul>
           </li>
+
+          <li>
+            <a href="index.html#faq"> Preguntas </a>
+          </li>
         </ul>
       </nav>
 
@@ -105,11 +122,11 @@
 
     <section class="hero">
       <div class="hero-content">
-        <span class="hero-badge"> 🔥 Más de 50 servicios disponibles </span>
+        <span class="hero-badge"> 🔥 Más de 20 plataformas disponibles </span>
 
         <h1>
           Tus plataformas favoritas<br />
-          al mejor precio
+          <span class="resaltado">al mejor precio</span>
         </h1>
 
         <p>
@@ -246,13 +263,13 @@
 
     <!-- TESTIMONIOS -->
     <!--
-        ⚠️ REEMPLAZA ESTOS 4 TESTIMONIOS POR RESEÑAS REALES DE TUS CLIENTES.
-        Por cada .review necesitas: nombre + inicial (ej: "Camila R."),
-        cantidad de estrellas (repite/quita <i class="fa-solid fa-star">)
-        y el texto de la reseña dentro del <p>.
+        ⚠️ SECCIÓN OCULTA (atributo "hidden") porque las reseñas son de ejemplo.
+        Cuando tengas reseñas reales: cambia cada <p> y "Nombre Apellido"
+        (ej: "Camila R."), ajusta las estrellas y BORRA la palabra hidden
+        de la línea <section class="testimonios" hidden>.
     -->
 
-    <section class="testimonios">
+    <section class="testimonios" hidden>
       <h2>Lo que dicen nuestros clientes</h2>
 
       <p class="testimonios-subtitulo">
@@ -331,8 +348,8 @@
       <h2>¿Por qué elegirnos?</h2>
 
       <p class="beneficios-subtitulo">
-        Miles de clientes confían en nosotros por nuestra rapidez, seguridad y
-        excelente atención.
+        Nuestros clientes nos eligen por la rapidez, la seguridad y la buena
+        atención.
       </p>
 
       <div class="beneficios-grid">
@@ -374,6 +391,76 @@
           <p>Procesos confiables y atención transparente en cada pedido.</p>
         </div>
       </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+
+    <section class="faq" id="faq">
+      <h2>Preguntas frecuentes</h2>
+
+      <p class="faq-subtitulo">
+        Lo que más nos preguntan antes de comprar.
+      </p>
+
+      <details>
+        <summary>¿Cómo compro?</summary>
+        <p>
+          Elige tu plataforma o combo y toca <strong>Comprar Ahora</strong>.
+          Se abre WhatsApp con tu pedido listo; te confirmamos disponibilidad,
+          realizas el pago y te enviamos tus accesos.
+        </p>
+      </details>
+
+      <details>
+        <summary>¿Qué medios de pago aceptan?</summary>
+        <p>
+          Al confirmar tu pedido por WhatsApp te enviamos los medios de pago
+          disponibles. Tus accesos se entregan apenas se confirma el pago.
+        </p>
+      </details>
+
+      <details>
+        <summary>¿Cuánto dura el servicio?</summary>
+        <p>
+          Los planes son mensuales (30 días), salvo los que indican otra
+          duración en el nombre, como 3 meses, 6 meses o 1 año.
+        </p>
+      </details>
+
+      <details>
+        <summary>¿Qué diferencia hay entre pantalla individual y cuenta completa?</summary>
+        <p>
+          Con una <strong>pantalla individual</strong> recibes un perfil
+          propio dentro de una cuenta compartida. Con una
+          <strong>cuenta completa</strong> la cuenta es solo para ti, con
+          todos sus perfiles.
+        </p>
+      </details>
+
+      <details>
+        <summary>¿Qué diferencia hay entre Disney Premium y Disney Estándar?</summary>
+        <p>
+          <strong>Disney Premium</strong> incluye los deportes.
+          <strong>Disney Estándar</strong> tiene todo el catálogo de
+          películas y series, pero sin deportes.
+        </p>
+      </details>
+
+      <details>
+        <summary>¿Qué pasa si mi cuenta presenta un problema?</summary>
+        <p>
+          Escríbenos por WhatsApp. Cuentas con garantía durante el tiempo que
+          contrataste: revisamos tu caso y te damos solución lo antes posible.
+        </p>
+      </details>
+
+      <details>
+        <summary>¿Por qué me conviene un combo?</summary>
+        <p>
+          Porque pagas menos que comprando cada plataforma por separado. En
+          cada combo verás cuánto te ahorras.
+        </p>
+      </details>
     </section>
 
     <!-- FOOTER -->

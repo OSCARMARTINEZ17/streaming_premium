@@ -41,7 +41,7 @@
 function armarMensajeWhatsapp(tarjeta) {
   const titulo = tarjeta.querySelector("h3")?.textContent || "";
   const descripcion = tarjeta.querySelector("p")?.textContent || "";
-  const precio = tarjeta.querySelector("span")?.textContent || "";
+  const precio = tarjeta.querySelector("span:not(.mas-vendido)")?.textContent || "";
 
   return `
 Hola 👋
@@ -62,8 +62,8 @@ document.querySelectorAll(".card button").forEach((boton) => {
 
   boton.addEventListener("click", () => {
     const tarjeta = boton.closest(".card");
-    if (!tarjeta || !tarjeta.querySelector("h3") || !tarjeta.querySelector("span")) {
-      return; // ej: la tarjeta "en construcción" de Combos x6 no vende nada
+    if (!tarjeta || !tarjeta.querySelector("h3") || !tarjeta.querySelector("span:not(.mas-vendido)")) {
+      return; // tarjeta sin precio: no hay nada que comprar
     }
 
     const mensaje = armarMensajeWhatsapp(tarjeta);
@@ -250,20 +250,6 @@ document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((ancla) => {
 });
 
 // ==============================
-// COMBOS x6: insignia "Próximamente"
-// (en vez de dejar el enlace como si ya estuviera listo)
-// ==============================
-
-document.querySelectorAll('a[href="combos-x6.html"]').forEach((enlace) => {
-  if (enlace.querySelector(".badge-proximamente")) return;
-
-  const badge = document.createElement("span");
-  badge.className = "badge-proximamente";
-  badge.textContent = "Pronto";
-  enlace.appendChild(badge);
-});
-
-// ==============================
 // BUSCADOR Y ORDEN POR PRECIO EN CATÁLOGO
 // (solo se activa en páginas que tienen tarjetas con precio)
 // ==============================
@@ -343,7 +329,6 @@ document.querySelectorAll('a[href="combos-x6.html"]').forEach((enlace) => {
 
     todasLasTarjetas.forEach((tarjeta) => {
       const h3 = tarjeta.querySelector("h3");
-      const p = tarjeta.querySelector("p");
       const textoCompleto = normalizar(
         (tarjeta.dataset.textoH3 || "") + " " + (tarjeta.dataset.textoP || "")
       );
@@ -355,10 +340,8 @@ document.querySelectorAll('a[href="combos-x6.html"]').forEach((enlace) => {
       if (coincide) {
         visibles++;
         if (h3) h3.innerHTML = resaltar(tarjeta.dataset.textoH3, termino);
-        if (p) p.innerHTML = resaltar(tarjeta.dataset.textoP, termino);
-      } else if (h3 || p) {
-        if (h3) h3.textContent = tarjeta.dataset.textoH3;
-        if (p) p.textContent = tarjeta.dataset.textoP;
+      } else if (h3) {
+        h3.textContent = tarjeta.dataset.textoH3;
       }
     });
 
@@ -368,7 +351,7 @@ document.querySelectorAll('a[href="combos-x6.html"]').forEach((enlace) => {
         (tarjeta) => !tarjeta.classList.contains("card-oculta")
       );
 
-      const tituloGrupo = grupo.previousElementSibling;
+      const tituloGrupo = grupo.parentElement.querySelector("h2");
       grupo.classList.toggle("grupo-oculto", !algunaVisible);
 
       if (tituloGrupo && tituloGrupo.tagName === "H2") {
@@ -386,7 +369,7 @@ document.querySelectorAll('a[href="combos-x6.html"]').forEach((enlace) => {
   // ---- Orden por precio (un botón por cada grupo de tarjetas) ----
 
   function precioNumerico(tarjeta) {
-    const texto = tarjeta.querySelector("span")?.textContent || "";
+    const texto = tarjeta.querySelector("span:not(.mas-vendido)")?.textContent || "";
     return parseInt(texto.replace(/[^\d]/g, ""), 10) || 0;
   }
 

@@ -1,4 +1,33 @@
 // ==============================
+// CONTADOR DE VISITAS (GoatCounter, gratis)
+// ==============================
+// 1. Crea tu cuenta en https://www.goatcounter.com (elige un código, ej: "streamingpremium").
+// 2. Escribe ese código entre las comillas de abajo, guarda y sube a GitHub.
+// Mientras esté vacío, no se cuenta nada.
+
+const CODIGO_GOATCOUNTER = "";
+
+if (CODIGO_GOATCOUNTER) {
+  const contador = document.createElement("script");
+  contador.async = true;
+  contador.src = "https://gc.zgo.at/count.js";
+  contador.dataset.goatcounter = `https://${CODIGO_GOATCOUNTER}.goatcounter.com/count`;
+  document.head.appendChild(contador);
+}
+
+// Registra cada clic en "Comprar Ahora" como un evento (ej: "WhatsApp: Combo #1")
+function contarClicWhatsapp(titulo) {
+  if (window.goatcounter && window.goatcounter.count) {
+    window.goatcounter.count({ path: "whatsapp-" + titulo, title: "WhatsApp: " + titulo, event: true });
+  }
+}
+
+document.addEventListener("click", (e) => {
+  const enlace = e.target.closest("a.btn-armar");
+  if (enlace) contarClicWhatsapp(enlace.closest(".card")?.querySelector("h3")?.textContent || "Arma tu combo");
+});
+
+// ==============================
 // BREADCRUMB DINÁMICO
 // ==============================
 // Se arma solo, leyendo el título de la página, así no hay
@@ -77,6 +106,7 @@ document.querySelectorAll(".card button").forEach((boton) => {
 
     mostrarToast("Abriendo WhatsApp...");
 
+    contarClicWhatsapp(tarjeta.querySelector("h3").textContent);
     window.open(url, "_blank");
 
     setTimeout(() => {

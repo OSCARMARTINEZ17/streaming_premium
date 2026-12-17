@@ -4,11 +4,7 @@
 // =====================================================================
 
 (function () {
-  const contenedor = document.getElementById("productos");
-  if (!contenedor || typeof CATALOGO === "undefined") return;
-
-  const grupos = CATALOGO[contenedor.dataset.categoria];
-  if (!grupos) return;
+  if (typeof CATALOGO === "undefined") return;
 
   // Logos a todo color (servicio público Iconify). Se elige por palabra clave
   // del nombre; si una plataforma no tiene logo, se muestra su inicial.
@@ -126,18 +122,36 @@
     return card;
   }
 
-  const fragmento = document.createDocumentFragment();
+  // Lo usan otras páginas (ej: arma-tu-combo.html)
+  window.CatalogoUtil = { precioDe, formatoPesos, individuales, imagenLogo, crear };
 
-  grupos.forEach((grupo) => {
-    const seccion = crear("section", "planes");
-    if (grupo.titulo) seccion.appendChild(crear("h2", "", grupo.titulo));
+  // ---- Páginas de precios: dibujar las tarjetas ----
+  const contenedor = document.getElementById("productos");
+  const grupos = contenedor && CATALOGO[contenedor.dataset.categoria];
 
-    const cards = crear("div", "cards");
-    grupo.productos.forEach((producto) => cards.appendChild(tarjeta(producto)));
-    seccion.appendChild(cards);
+  if (grupos) {
+    const fragmento = document.createDocumentFragment();
 
-    fragmento.appendChild(seccion);
+    grupos.forEach((grupo) => {
+      const seccion = crear("section", "planes");
+      if (grupo.titulo) seccion.appendChild(crear("h2", "", grupo.titulo));
+
+      const cards = crear("div", "cards");
+      grupo.productos.forEach((producto) => cards.appendChild(tarjeta(producto)));
+      seccion.appendChild(cards);
+
+      fragmento.appendChild(seccion);
+    });
+
+    contenedor.replaceWith(fragmento);
+  }
+
+  // ---- Inicio: "Desde $X" en cada categoría ----
+  document.querySelectorAll("[data-desde]").forEach((destino) => {
+    const precios = (CATALOGO[destino.dataset.desde] || []).flatMap((grupo) =>
+      grupo.productos.map(precioDe)
+    );
+    if (precios.length === 0) return;
+    destino.textContent = "Desde " + formatoPesos(Math.min(...precios));
   });
-
-  contenedor.replaceWith(fragmento);
 })();

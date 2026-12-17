@@ -1530,3 +1530,202 @@ button:active,
     transform: none;
   }
 }
+
+/* =========================
+   BANNER CORTO EN PÁGINAS DE PRECIOS
+   (los productos se ven sin bajar tanto)
+========================= */
+
+.hero.hero-compacta {
+  min-height: auto;
+  padding: 110px 20px 22px;
+}
+
+.hero-compacta .hero-badge,
+.hero-compacta h1,
+.hero-compacta > .hero-content > p,
+.hero-compacta .hero-buttons {
+  display: none;
+}
+
+.hero-compacta .hero-info {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 26px;
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: #cfc8e0;
+}
+
+.hero-compacta + section.planes#catalogo {
+  padding-top: clamp(24px, 4vw, 40px);
+}
+
+/* "Desde $X" en las categorías del inicio */
+.card span.desde {
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--precio);
+  background: rgba(255, 210, 63, 0.1);
+  border: 1px solid rgba(255, 210, 63, 0.35);
+}
+
+.card span.desde:empty {
+  display: none;
+}
+
+/* =========================
+   ARMA TU COMBO
+========================= */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+section.armar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-top: clamp(24px, 4vw, 40px);
+  text-align: center;
+}
+
+.armar-intro,
+.armar-ayuda {
+  max-width: 620px;
+  margin: 0 auto 26px;
+  color: #cfc8e0;
+  line-height: 1.6;
+}
+
+.armar-opciones {
+  border: 0;
+  margin: 0 0 36px;
+  padding: 0;
+}
+
+#armar-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.armar-opcion {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding: 8px 18px 8px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--app) 60%, transparent);
+  background: color-mix(in srgb, var(--app) 14%, var(--superficie));
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.armar-opcion:hover {
+  transform: translateY(-2px);
+}
+
+.armar-opcion input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  min-block-size: 0;
+  min-inline-size: 0;
+}
+
+.armar-opcion input:checked {
+  border-color: transparent;
+  background: var(--degradado);
+}
+
+.armar-opcion input:checked::after {
+  content: "";
+  width: 6px;
+  height: 11px;
+  margin-top: -2px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.armar-opcion:has(input:checked) {
+  background: color-mix(in srgb, var(--app) 38%, var(--superficie));
+  border-color: var(--app);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--app) 45%, transparent);
+}
+
+.armar-opcion:has(input:focus-visible) {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.armar-opcion img {
+  display: none;
+}
+
+.armar-opcion.con-logo img {
+  display: block;
+  width: 26px;
+  height: 26px;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+}
+
+.armar-titulo-resultado {
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+}
+
+.armar-cards {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+  justify-content: center;
+}
+
+a.btn-armar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  background: var(--degradado);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a.btn-armar:hover {
+  filter: brightness(1.12);
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(255, 46, 136, 0.55);
+}

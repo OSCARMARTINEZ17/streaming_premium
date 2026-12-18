@@ -8,7 +8,7 @@
   const resultado = document.getElementById("armar-resultado");
   if (!opciones || !resultado || !window.CatalogoUtil) return;
 
-  const { precioDe, formatoPesos, individuales, imagenLogo, crear } = window.CatalogoUtil;
+  const { precioDe, formatoPesos, individuales, imagenLogo, crear, fichaPlataforma } = window.CatalogoUtil;
   const WHATSAPP = "573224717356";
 
   // Todos los combos de todas las páginas, con la página donde están
@@ -124,12 +124,7 @@
     combo.apps.forEach((clave, i) => {
       const plataforma = PLATAFORMAS[clave];
       if (i > 0) lista.appendChild(crear("small", "sep", " + "));
-      const chip = crear("b", "app");
-      chip.style.setProperty("--app", plataforma.color);
-      const img = imagenLogo(plataforma.nombre, chip);
-      if (img) chip.appendChild(img);
-      chip.appendChild(document.createTextNode(plataforma.nombre));
-      lista.appendChild(chip);
+      lista.appendChild(fichaPlataforma(plataforma));
     });
     card.appendChild(lista);
 

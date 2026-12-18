@@ -100,6 +100,21 @@
     return el;
   }
 
+  // Ficha de una plataforma dentro de un combo: logo grande (como en
+  // Pantalla Individual) con el nombre debajo. Sin <span> a propósito:
+  // el precio de la tarjeta se busca como el primer <span>.
+  function fichaPlataforma(plataforma) {
+    const chip = crear("b", "app");
+    chip.style.setProperty("--app", plataforma.color || "#555");
+    const ficha = crear("i", "ficha");
+    ficha.dataset.inicial = plataforma.nombre.charAt(0);
+    ficha.setAttribute("aria-hidden", "true");
+    const img = imagenLogo(plataforma.nombre, ficha);
+    if (img) ficha.appendChild(img);
+    chip.append(ficha, crear("small", "nombre", plataforma.nombre));
+    return chip;
+  }
+
   function tarjeta(producto) {
     const card = crear("div", producto.destacado ? "card card-destacada" : "card");
     const precio = precioDe(producto);
@@ -114,12 +129,7 @@
       producto.apps.forEach((clave, i) => {
         const plataforma = PLATAFORMAS[clave] || { nombre: clave, color: "#555" };
         if (i > 0) lista.appendChild(crear("small", "sep", " + "));
-        const chip = crear("b", "app");
-        chip.style.setProperty("--app", plataforma.color);
-        const img = imagenLogo(plataforma.nombre, chip);
-        if (img) chip.appendChild(img);
-        chip.appendChild(document.createTextNode(plataforma.nombre));
-        lista.appendChild(chip);
+        lista.appendChild(fichaPlataforma(plataforma));
       });
       card.appendChild(lista);
 
@@ -157,13 +167,15 @@
   }
 
   // Lo usan otras páginas (ej: arma-tu-combo.html)
-  window.CatalogoUtil = { precioDe, formatoPesos, individuales, imagenLogo, crear, filaLogos };
+  window.CatalogoUtil = { precioDe, formatoPesos, individuales, imagenLogo, crear, filaLogos, fichaPlataforma };
 
   // ---- Páginas de precios: dibujar las tarjetas ----
   const contenedor = document.getElementById("productos");
   const grupos = contenedor && CATALOGO[contenedor.dataset.categoria];
 
   if (grupos) {
+    // Para estilos por categoría (ej: 2 tarjetas por fila en celular)
+    document.body.dataset.categoria = contenedor.dataset.categoria;
     const fragmento = document.createDocumentFragment();
 
     grupos.forEach((grupo) => {

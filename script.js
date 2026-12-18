@@ -309,7 +309,7 @@ document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach((ancla) => {
       <input
         type="text"
         id="buscador-catalogo"
-        placeholder="Buscar plataforma o combo... (ej: HBO, Netflix)"
+        placeholder="Buscar: Netflix, HBO, Disney..."
         aria-label="Buscar plataforma o combo"
       />
     </div>

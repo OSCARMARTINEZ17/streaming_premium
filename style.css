@@ -2263,3 +2263,237 @@ section.garantia h1 {
     padding: 22px 20px;
   }
 }
+
+/* =====================================================
+   COMBOS: FICHAS DE PLATAFORMA DEL TAMAÑO DE PANTALLA INDIVIDUAL
+===================================================== */
+
+.card p.apps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 14px 10px;
+  margin: 6px 0 18px;
+}
+
+.card p.apps .app {
+  white-space: normal;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 76px;
+  min-block-size: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.card p.apps .ficha {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--app);
+  font-style: normal;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--app) 45%, transparent);
+}
+
+/* Sin logo: la inicial en el color de la plataforma (como Pantalla Individual) */
+.card p.apps .ficha::before {
+  content: attr(data-inicial);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.card p.apps .ficha.con-logo {
+  background: #fff;
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--app) 55%, transparent);
+}
+
+.card p.apps .ficha.con-logo::before {
+  content: none;
+}
+
+.card p.apps .ficha img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 70%;
+  height: 70%;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  object-fit: contain;
+}
+
+.card p.apps .nombre {
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: #e9e4f5;
+  text-align: center;
+  overflow-wrap: break-word;
+  white-space: normal;
+  max-width: 100%;
+}
+
+/* =====================================================
+   CELULAR PRIMERO (la mayoría de clientes entra desde el celular)
+===================================================== */
+
+@media (max-width: 600px) {
+  /* Menos margen a los lados: más espacio para las tarjetas */
+  section,
+  section.planes {
+    padding-inline: 14px;
+  }
+
+  /* Franja compacta del banner en una sola línea */
+  .hero.hero-compacta {
+    padding: 96px 14px 16px;
+  }
+
+  .hero-compacta .hero-info {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 14px;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  section.planes h1 {
+    font-size: 1.6rem;
+  }
+
+  .catalogo-toolbar {
+    margin-inline: 0;
+  }
+
+  .card {
+    padding: 20px 14px;
+    border-radius: 18px;
+  }
+
+  .card p.apps {
+    gap: 12px 6px;
+  }
+
+  .card p.apps .app {
+    width: 72px;
+  }
+
+  .card p.apps .nombre {
+    font-size: 0.74rem;
+  }
+
+  .card span.precio {
+    font-size: 1.6rem;
+  }
+
+  /* Pantallas y cuentas: 2 por fila para ver más sin tanto desplazamiento */
+  body[data-categoria="pantalla-individual"] .cards,
+  body[data-categoria="cuenta-completa"] .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  body[data-categoria="pantalla-individual"] .card,
+  body[data-categoria="cuenta-completa"] .card {
+    padding: 18px 10px 14px;
+  }
+
+  body[data-categoria="pantalla-individual"] .card.card-destacada,
+  body[data-categoria="cuenta-completa"] .card.card-destacada {
+    padding-top: 40px;
+  }
+
+  body[data-categoria="pantalla-individual"] .card h3,
+  body[data-categoria="cuenta-completa"] .card h3 {
+    font-size: 0.95rem;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  body[data-categoria="pantalla-individual"] .card > p,
+  body[data-categoria="cuenta-completa"] .card > p {
+    font-size: 0.78rem;
+    margin-bottom: 6px;
+  }
+
+  body[data-categoria="pantalla-individual"] .card span.precio,
+  body[data-categoria="cuenta-completa"] .card span.precio {
+    font-size: 1.3rem;
+  }
+
+  body[data-categoria="pantalla-individual"] .card .btn-comprar,
+  body[data-categoria="cuenta-completa"] .card .btn-comprar {
+    width: 100%;
+    padding-inline: 6px;
+    font-size: 0.85rem;
+    min-block-size: 44px;
+  }
+
+  body[data-categoria="pantalla-individual"] .mas-vendido,
+  body[data-categoria="cuenta-completa"] .mas-vendido {
+    font-size: 0.65rem;
+    padding: 5px 10px;
+    white-space: nowrap;
+  }
+
+  /* Inicio: categorías de a 2 por fila */
+  .categorias .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .categorias .card {
+    padding: 18px 10px;
+  }
+
+  .categorias .card.card-destacada {
+    padding-top: 44px;
+  }
+
+  .categorias .card .mas-vendido {
+    top: 12px;
+    font-size: 0.65rem;
+    padding: 4px 10px;
+  }
+
+  .categorias .card h3 {
+    font-size: 0.95rem;
+  }
+
+  .categorias .card p {
+    font-size: 0.78rem;
+  }
+
+  .categorias .logos-fila img {
+    width: 34px;
+    height: 34px;
+    padding: 5px;
+  }
+
+  .categorias .logos-fila img + img {
+    margin-left: -10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-compacta .hero-info {
+    font-size: 0.7rem;
+    gap: 10px;
+  }
+}

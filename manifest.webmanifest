@@ -1,0 +1,16 @@
+{
+  "name": "Streaming Premium",
+  "short_name": "Streaming",
+  "description": "Pantallas, cuentas y combos de Netflix, Disney+, HBO Max, Prime Video y más, con soporte por WhatsApp.",
+  "lang": "es-CO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0818",
+  "theme_color": "#0c0818",
+  "icons": [
+    { "src": "multimedia/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "multimedia/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "multimedia/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

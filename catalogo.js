@@ -6,8 +6,10 @@
 (function () {
   if (typeof CATALOGO === "undefined") return;
 
-  // Logos a todo color (servicio público Iconify). Se elige por palabra clave
-  // del nombre; si una plataforma no tiene logo, se muestra su inicial.
+  // Logos a todo color, guardados en multimedia/logos (vienen de Iconify).
+  // Se elige por palabra clave del nombre; si una plataforma no tiene logo,
+  // se muestra su inicial. Para agregar uno: pon el .svg en esa carpeta y
+  // agrega aquí ["palabra", "carpeta/nombre-del-archivo"].
   const LOGOS = [
     ["netflix", "selfhst/netflix"],
     ["disney", "selfhst/disney-plus"],
@@ -32,7 +34,7 @@
   function urlLogo(nombre) {
     const texto = nombre.toLowerCase();
     const encontrado = LOGOS.find(([clave]) => texto.includes(clave));
-    return encontrado ? "https://api.iconify.design/" + encontrado[1] + ".svg" : null;
+    return encontrado ? "multimedia/logos/" + encontrado[1].split("/")[1] + ".svg" : null;
   }
 
   // Pone el logo dentro de "contenedor" y lo marca como "con-logo" de una vez.
@@ -120,6 +122,24 @@
     const precio = precioDe(producto);
 
     if (producto.destacado) card.appendChild(crear("span", "mas-vendido", "Más vendido"));
+
+    // Datos para el pedido y el enlace directo (ej: combos-x2.html#combo-1)
+    const id = producto.apps
+      ? "combo-" + producto.n
+      : producto.nombre
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\+/g, " plus ")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "");
+    card.id = id;
+    card.dataset.id = id;
+    card.dataset.titulo = producto.apps ? "Combo #" + producto.n : producto.nombre;
+    card.dataset.detalle = producto.apps
+      ? producto.apps.map((c) => PLATAFORMAS[c]?.nombre || c).join(" + ")
+      : producto.nota || "";
+    card.dataset.precio = precio;
 
     if (producto.apps) {
       // ---- Combo ----

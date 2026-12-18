@@ -10,6 +10,11 @@
 (function () {
   const WHATSAPP = "https://wa.me/573224717356";
 
+  // HORARIO DE ATENCIÓN: escríbelo entre las comillas y aparecerá en el
+  // pie de página de todas las páginas. Mientras esté vacío, no se muestra.
+  // Ejemplo: "Lunes a domingo, 8:00 a. m. a 10:00 p. m."
+  const HORARIO = "";
+
   const CATEGORIAS = [
     ["pantalla-individual.html", "Pantalla Individual"],
     ["cuenta-completa.html", "Cuenta Completa"],
@@ -67,9 +72,13 @@
         <div class="pie-marca">
           <a href="index.html" class="pie-logo">STREAMING PREMIUM</a>
           <p>Netflix, Disney+, HBO Max, Prime Video y más de 20 plataformas al mejor precio, con soporte por WhatsApp.</p>
+          ${HORARIO ? `<p class="pie-horario"><i class="fa-regular fa-clock" aria-hidden="true"></i> ${HORARIO}</p>` : ""}
           <a href="${WHATSAPP}" class="pie-whatsapp" target="_blank" rel="noopener">
             <i class="fab fa-whatsapp" aria-hidden="true"></i> Escríbenos por WhatsApp
           </a>
+          <button type="button" class="pie-instalar" hidden>
+            <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Instalar como app
+          </button>
         </div>
         <div>
           <h3>Categorías</h3>
@@ -95,5 +104,26 @@
 
   document.querySelectorAll("#nav-menu a, .pie a").forEach((a) => {
     if (a.getAttribute("href") === actual) a.setAttribute("aria-current", "page");
+  });
+
+  // ---- Instalar la página como app (Android/Chrome) ----
+  if ("serviceWorker" in navigator && location.protocol !== "file:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+
+  let avisoInstalar = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    avisoInstalar = e;
+    document.querySelectorAll(".pie-instalar").forEach((b) => (b.hidden = false));
+  });
+
+  document.addEventListener("click", async (e) => {
+    const boton = e.target.closest(".pie-instalar");
+    if (!boton || !avisoInstalar) return;
+    avisoInstalar.prompt();
+    await avisoInstalar.userChoice;
+    avisoInstalar = null;
+    boton.hidden = true;
   });
 })();
